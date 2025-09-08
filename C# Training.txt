@@ -1,0 +1,416 @@
+C# Training
+
+.Net -> ver 5 or above 
+
+.Net  framework -> below 5
+
+1 solution -> many projects
+
+------------------------------------------------
+
+->Console.writeLine (cw  to get snippet)
+->Console.write
+-> : => formatting of variables
+
+-> if u dk datatype of variable use var 1=1.2;// implicitly typed variable
+
+-> .Net is a framework
+-> SDK - built in classes contained in namespaces(common - System)
+-> runtime -CLR -Common Language runtime -> this is what runs the code       
+					 -> provides memory/clears the memory after run
+
+-> run -> building/compilingS and running 
+-> build soln -> only compiling
+
+-> .exe is the compiled file
+-> .cs - source code
+                      -> sol/project/bin/debug/xxxxx.exe
+-> .cs -> IL -> .exe => 2 times compilation -> cs-> il called language compilation(cl) 
+					    -> il-> exe called Just in time compilation(JIT)
+
+-> change start object anytime in properties
+
+-> 
+
+-------------------------------------------------------------
+
+Types - Value types( primitive types) and Ref Types(objects)  => together called CTS(Common type system)
+
+Value Types - int, float, double, Boolean  -  (memory stored as) Stack - 13 types
+Ref Types - String, Arrays, Objects  - Heap
+
+
+->	short s1
+	long l1
+	bool avail= false
+	int age
+
+-> Concat
+
+	method 1 -> console.write("your name is {0} and age is {1}", name, age);
+	method 2-> console.write($"Your name is {name} and age is {age}");
+
+-> Join
+	string.join(',',arr2); // o/p -> 1,2,3
+
+-> GetLength() ->gives row name only if index 0 used in multidim array , in 1D array it gives length
+
+ for (int i=0;i<arr.GetLength(0);i++){
+	for (int j=0;j<arr.GetLength(1);i++){
+		console.write(arr[i,j])
+	}
+}
+
+-> IndexOf() , LastIndexOf()
+
+-------------------------------------------------------------------------------------------
+
+OOPS 
+
+-> Abstraction
+	Hiding Implementation using abstract class/Interface
+
+-> Encapsulation 
+	Data (Field,Property) and Behavior  / Hiding Data
+	Access specifiers - private(avail in class only) public protected(avail in class and derived class ) internal(available only on project)
+
+	class -> public or internal(default internal)
+
+	members(data/fn) -> all 4 (default private) (data should nt be public)
+
+	Properties -> (type prop to get snippet)
+		   -> collections  of getter snd setter 
+		   -> use when creating data fields instead of just creating a variable as this allows for setting    			conditions to the value that the field takes 
+
+		     -> using PURPOSEFULL(click tab to generate full code) -> fully implemented property
+				=>
+
+		     -> using prop ( used when u dont want logic or cond for data fields) -> autoimplemented  				property 
+				=> public string City(get;set;) //read-write property
+
+	Nullable Types -> null cannot be assigned to value types - so to store null use ? -> int? salary = null
+			-> can be assigned ti reference types only
+
+
+
+->Inheritance
+		Syntax-> class Base : derived
+		
+		instead of display method u can use toString 
+
+
+
+        // methods - behaviour members
+        //public void Display()
+        //{
+        //    Console.WriteLine($"Id - {Id}, Name - {Name}, City - {City}" );
+        //}  //here only id,name,city displayed by making an object of the class display method is in...cant add std as it is in Student
+
+        public override string ToString() //type override <space> then select toString to generate code snippet
+        {
+            return $"Id - {Id}, Name - {Name}, City - {City}";
+        }
+
+    }
+
+    class Student : Person      // Student IS A Person
+    {
+        public Student(int id, string name, string city, string standard)
+                                        :base(id,name,city) //used to call base class first
+        {
+            Standard = standard;            
+        }
+
+        public string Standard { get; set; }
+
+        public override string ToString()
+        {
+            return base.ToString() + $" Standard - {Standard}";
+        }
+
+-> here now in the class with the main method when we make an object of student and pass id name string city and standard 
+all of this info will be displayed 
+
+->Polymorphism
+
+ -> if u set a base class method as virtual (public virtual void display()) then u can override that method by using derived classes (public override void display() ->this will get displayed instead of whatevers written in base class s display")
+
+-----------------------------------------------------------------------------------------------------------
+
+
+-> out arguments - to return more than one value from a single method
+
+			static void GetDoubleAndCube(int num, out int dbl, out int cube)
+			{dbl=num*3
+			int cube  Math.pow(num,3)
+				}
+
+	-> in main class call the method like -> GetDoubleAndCube(num,out dbl, out cube)
+
+-> Read only property syntax 
+
+		public fullname{
+				get : return "firstname" + "lastname"
+}
+
+-> DateTiime datetime1= DateTime.Now -> date and time
+   
+   DateTiime datetime2= DateTime.Today -> date only
+
+	cw ($"{datetime1:ddd dd/MM/yyyy}") -> Wed 20-08-2025  (dddd - Wednesday same for month)
+
+------------------------------------------------------------------------------------------------------
+
+Collections
+
+
+-> Generic Collections- same type of data -> in Systems.Collections.Generic
+
+-> Non- generic - diff types of data 
+		-> in Systems.Collections - ArrayList - add items dynamically
+
+				          - disadv of arraylist - boxing => int a=123; Obj obj=123
+							          unboxing => Obj obj=123 int a =(int)obj
+
+
+
+-> Generic class - parameterized class eg - Storage<T> basically used when u wanna do the same ops in a class but with diff datatypes T can be int,string , etc
+
+
+-> Arraylist - not prefeered - high overhead
+
+	->ArrayList ar1=new ArrayList();
+		ar1.Add(1);
+		ar1.Add("ABCD");
+
+	foreach(var i in ar1){
+		console.writeLine(i);
+			}
+
+-> List - preferred
+
+-> operations -> .Count()
+		 .Capacity
+ 		 .Contains
+
+	-> List<int> list1 = new List<int>();
+
+		list1.add(1)
+		list1.add(12)
+		
+		list1.insert(1,55);
+
+		list.remove(value) // return type - Boolean ie true if successfully removed else false
+		list.removeAt(location)
+	
+		foreach(vinti in list1){
+		console.writeLine(i);
+			}
+	-> List of objects IMPORTANT
+		
+		Suppose theres a class Laptop with int SerialNo , string model and int Price as properties
+		
+		List<Laptop> laptops = new List<Laptop>();
+
+		//ANONYMOUS OBJECT
+
+		laptops.Add(new Laptop() { SerialNo=123, model="HP", Price=123446 }); //{} used for initialization
+
+		//NAMED OBJ SAME AS ABOVE
+		Laptop laptop1 = new Laptop(){ SerialNo=123, model="HP", Price=123446 };
+		laptops.Add(laptop1) 
+
+		Lists can have duplicate values 
+
+		Hashsets to not have duplicate
+
+->Dictionary
+		->key- value pairs -> no duplicate key -> duplicate value ok
+
+		-> opns -> ContainsKey (return T/F)
+			-> to update numWords[key]=updatedValue;
+		
+		-> Dictionary<int,string> numWords= new Dictionary<int,string>();
+
+			numWords.Add(1, "One");
+ 			numWords.Add(2, "Two");
+ 			
+			foreach(var kvp in numWords)
+			{
+				CW ($"{kvp.Key} - {kvp.Value}")
+			}
+
+			foreach(var key in numWords.Keys) //SAME FOR JUST Values
+ 			{
+ 				CW (key)
+ 			}
+
+
+-------------------------------------------------------------------------------------------------------------
+
+FILE HANDLING
+
+-> created 3 levels above .exe file therefor locations written as @"../../../File.txt" (@ to show/ is not escape sequence)
+
+//WRITING
+
+-> Syntax
+		FileStream fs = new FileStream(@"../../../File.txt",FileMode.CREATE);
+
+-> FileStream is low level and only writes byte by byte THEREFORE USE 
+
+-> StreamWriter sw = new StreamWriter( @"../../../File.txt");
+
+	sw.WriteLine(); //to write into file one line else use foreach wit lists
+
+	sw.Close()
+	sw.Dispose() // these two lines needed for garbage disposal else pgm wont work
+
+//VERSION TO BE USED
+
+-> using ( StreamWriter sw = new StreamWriter(@"../../../File.txt"))
+		{
+	
+		sw.WriteLine();
+
+		}   //better version
+
+//READING
+
+-> using (StreamReader sr = new StreamReader(@"../../../File.txt"))
+ 		{
+ 
+ 		String info=sr.ReadLine();
+		console.WriteLine(info)
+
+ 		}
+
+-> Serialization => from memory to file  using JsonSerializer.Serialize(object) returns string
+
+			String jsonLaptops = JsonSerializer.Serialize(object,)
+
+->DeSerialization => from file to memory
+
+------------------------------------------------------------------------------------------------------------------
+
+DELEGATES
+
+->Delegate is a reference for a method -> ie, it can redirect to diff methods
+
+	using delegate keyword , create delegate type  
+
+-> types of delegates=> action(not returning anything ) and function(returns)
+
+Action ac1 = () => cw
+ac1();
+
+Func<int,int> func1 = (n) => n*n;
+func1(8)  //op->64
+
+-> multicasting of delegates  -> an event calling multiple functionalities
+
+-> adding methods => 
+	
+	delegate void Mydelegate();
+
+	svm{
+
+	Mydelegate del1=show1;
+	
+	del1()  => this is how u call so show 1 will run
+	del1+=show2 // multicasting show 1 &2 will run
+	del1-=show1 //only show 1 will run
+}
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+EVENTS
+
+->Events r based on delegates
+
+-> Partial classes -we can write content of a class in xple files by making the class partial in both the files so that those partial classes will be combined and compiled together at run time.
+
+-> Sealed Classes - Like final class -> cant be inherited
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+LINQ - Language Integrated Query
+
+-> provides SQL like functionalities
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+SQL SERVER
+
+->SSMS -  SQL Server Mgmt Studio
+
+-> Services run the sql server if not running
+
+-> Connect using pwd or qindows authentication
+
+-> all the commands together called -> script
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+SQL CONNECTING WITH DOTNET
+
+->.net Framework -  System.Sata.SqlClient
+
+STEPS
+
+->Install the package - Microsoft.Data.SqlClient (right click project-> Nutget Manager)
+
+->add using Microsft.Data.SqlClient as a top level statement
+
+->in server explorer -> create new database connection
+
+-> after database connection paste the connecion string (present in properties of ur dtabse) into connection.connectionString="/pastehere"
+
+-> Steps to work on connected servers - use try catch block 
+
+	step 1 -> Connection
+
+			SqlConnection con = new SqlConnection();
+			con.ConnectionString = "/paste db string properties"
+			con.Open();
+			console.writeLine(con.State()); //will get open if connected
+
+	step 2 -> Command
+			
+			SqlCommand cmd = con.CreateCommand();
+			cmd.CommandText = "Sql statement";
+
+IF WE R USING READER WE NEED TO CREATE ONE
+
+       step 3 ->  SqlDataReader reader = cmd.ExecuteReader();
+		  (now reader will become an array with the resulting rows of sql query executed)
+			if(reader.HasRows)
+			while(reader.Read()){
+				cw(reader[0] + reader[1]); //first two rows
+
+IF NO READER ie u r not reading data (select statement )
+
+	step 3 -> cmd.CommandText = "update stmt"
+			int up = cmd.ExecuteNonQuery();//gives how mnay records affcetd by  sql query
+
+TO USE SELECT WITHOUT READER (ADAPTER) - for datasets
+
+ 	step 3 -> SqlDataAdapter adapter = new SqlDataAdapter();
+			adapter.SelectCommand = cmd;
+			
+		  SqlCommandBuilder builder = new SqlCommandBuilder();
+
+		  DataSet dataset = new DataSet();
+
+		  adapter.Fill(dataset, "TempName");
+			
+			dataset.Tables[0].Rows[0][1] ="updated " //will update value at position 0
+
+			dataset.Tables[0].Rows[1][1] ="updated " //will update value at position 1
+		adapter.Update(dataset.Tables[0]);
+
+
+		
+
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+
